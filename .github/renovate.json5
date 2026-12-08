@@ -1,18 +1,17 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: [
-    "config:base",
+    "config:recommended",
     ":disableRateLimiting",
     ":dependencyDashboard",
     ":semanticCommits",
     ":enablePreCommit",
     ":automergeDigest",
-    ":automergeBranch",
   ],
   dependencyDashboardTitle: "Renovate Dashboard 🤖",
   suppressNotifications: ["prIgnoreNotification"],
   minimumReleaseAge: "3 days",
-  automerge: true,
+  automerge: false,
   rebaseWhen: "conflicted",
   commitBodyTable: true,
   "pre-commit": {
@@ -20,7 +19,8 @@
   },
   packageRules: [
     {
-      description: "Auto merge non-major updates",
+      description:
+        "Auto-merge non-major updates (npm, GitHub Actions, Docker, pre-commit); majors stay open for a human",
       matchUpdateTypes: ["minor", "patch"],
       automerge: true,
       automergeType: "pr",
@@ -29,11 +29,6 @@
       description: "The omp packages are the host API this plugin is typechecked against: update them together",
       matchPackageNames: ["@oh-my-pi/**"],
       groupName: "omp",
-    },
-    {
-      description: "This image runs with the model API key: a person reads the release notes before it changes",
-      matchPackageNames: ["pragent/pr-agent"],
-      automerge: false,
     },
   ],
   ignorePaths: [],
